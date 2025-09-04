@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fashion Store</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <nav class="nav container">
+        <a href="#" class="logo">Fashion Store</a>
+        <div class="nav-links">
+          <button onclick="showSection('home')" id="homeBtn">Home</button>
+          <button onclick="showSection('shop')" id="shopBtn">Shop</button>
+          <button onclick="showSection('admin')" id="adminBtn">Admin</button>
+          <button onclick="logout()" id="logoutBtn">Logout</button>
+          <div class="cart-icon" onclick="toggleCart()">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cartCount">0</span>
+          </div>
+        </div>
+
+        <div class="mobile-menu hidden">
+          <button onclick="showSection('home')" id="mobileHomeBtn">Home</button>
+          <button onclick="showSection('shop')" id="mobileShopBtn">Shop</button>
+          <button onclick="showSection('admin')" id="mobileAdminBtn">
+            Admin
+          </button>
+          <button onclick="logout()" id="mobileLogoutBtn">Logout</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="auth-modal hidden">
+      <div class="auth-form">
+        <button class="close-btn" onclick="closeAuth()">&times;</button>
+        <div id="loginForm">
+          <h2>Login</h2>
+          <div class="form-group">
+            <label>Email:</label>
+            <input type="email" id="loginEmail" required />
+          </div>
+          <div class="form-group">
+            <label>Password:</label>
+            <input type="password" id="loginPassword" required />
+          </div>
+          <button class="btn" onclick="login()">Login</button>
+          <p style="text-align: center">
+            Don't have an account?
+            <a href="#" onclick="showSignup()" style="color: #667eea"
+              >Sign up</a
+            >
+          </p>
+        </div>
+
+        <div id="signupForm" class="hidden">
+          <h2>Sign Up</h2>
+          <div class="form-group">
+            <label>Name:</label>
+            <input type="text" id="signupName" required />
+          </div>
+          <div class="form-group">
+            <label>Email:</label>
+            <input type="email" id="signupEmail" required />
+          </div>
+          <div class="form-group">
+            <label>Password:</label>
+            <input type="password" id="signupPassword" required />
+          </div>
+          <button class="btn" onclick="signup()">Sign Up</button>
+          <p style="text-align: center">
+            Already have an account?
+            <a href="#" onclick="showLogin()" style="color: #667eea">Login</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+      <!-- Home Section -->
+      <section id="homeSection" class="hidden">
+        <!-- Hero Section -->
+        <div class="hero">
+          <h1>Welcome to Fashion Store</h1>
+          <p>
+            Discover the latest trends in fashion with our premium collection
+          </p>
+          <button class="hero-btn" onclick="showSection('shop')">
+            Shop Now
+          </button>
+        </div>
+
+        <!-- About Us Section -->
+        <div class="about-section" id="about-section">
+          <div class="about-content">
+            <h2>About Fashion Store</h2>
+            <p>
+              Fashion Store has been at the forefront of contemporary fashion
+              for over a decade. We believe that style is a form of
+              self-expression, and everyone deserves to look and feel their
+              best. Our carefully curated collection brings together the latest
+              trends with timeless classics.
+            </p>
+            <p>
+              From casual everyday wear to sophisticated formal attire, we offer
+              high-quality clothing that combines comfort, style, and
+              affordability. Our mission is to make fashion accessible to
+              everyone while maintaining the highest standards of quality and
+              customer service.
+            </p>
+          </div>
+        </div>
+
+        <!-- Why Shop With Us Section -->
+        <div class="features-section">
+          <h2 class="section-title">Why Shop With Us?</h2>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-truck-fast"></i>
+              </div>
+              <h3>Fast Delivery</h3>
+              <p>
+                Get your orders delivered quickly with our reliable shipping
+                network. We ensure your fashion finds reach you in perfect
+                condition.
+              </p>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-medal"></i>
+              </div>
+              <h3>Premium Quality</h3>
+              <p>
+                Every item in our collection is carefully selected for quality,
+                durability, and style. We stand behind every product we sell.
+              </p>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-headset"></i>
+              </div>
+              <h3>24/7 Support</h3>
+              <p>
+                Our customer service team is always ready to help. From sizing
+                questions to order tracking, we're here for you around the
+                clock.
+              </p>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <h3>Secure Payment</h3>
+              <p>
+                Shop with confidence using our secure payment options. Your
+                personal and payment information is always protected.
+              </p>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-undo"></i>
+              </div>
+              <h3>Easy Returns</h3>
+              <p>
+                Not satisfied with your purchase? Our hassle-free return policy
+                ensures you can shop with peace of mind.
+              </p>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-tags"></i>
+              </div>
+              <h3>Best Prices</h3>
+              <p>
+                Enjoy competitive prices on all our products. We believe great
+                fashion shouldn't break the bank.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shop Section -->
+      <section id="shopSection" class="hidden">
+        <div class="search-container">
+          <input
+            type="text"
+            class="search-bar"
+            placeholder="Search for products..."
+            onkeyup="searchProducts(this.value)"
+          />
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <!-- Products will be dynamically loaded here -->
+        </div>
+      </section>
+
+      <!-- Checkout Section -->
+      <section id="checkoutSection" class="hidden">
+        <div class="checkout-form">
+          <h2>Checkout</h2>
+          <div id="orderSummary" style="margin-bottom: 2rem"></div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name:</label>
+              <input type="text" id="customerName" required />
+            </div>
+            <div class="form-group">
+              <label>Phone Number:</label>
+              <input type="tel" id="customerPhone" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Delivery Address:</label>
+            <textarea
+              id="customerAddress"
+              rows="3"
+              style="
+                width: 100%;
+                padding: 0.8rem;
+                border: 2px solid #e1e8ed;
+                border-radius: 8px;
+              "
+              required
+            ></textarea>
+          </div>
+
+          <div class="payment-methods">
+            <label><strong>Payment Method:</strong></label>
+            <div class="payment-method">
+              <input type="radio" name="payment" value="cod" id="cod" checked />
+              <label for="cod">Pay on Delivery</label>
+            </div>
+            <div class="payment-method">
+              <input
+                type="radio"
+                name="payment"
+                value="bank"
+                id="bank"
+                onchange="toggleBankDetails()"
+              />
+              <label for="bank">Bank Transfer</label>
+            </div>
+            <div class="payment-method">
+              <input
+                type="radio"
+                name="payment"
+                value="paystack"
+                id="paystack"
+              />
+              <label for="paystack">Paystack</label>
+            </div>
+          </div>
+
+          <div id="bankDetails" class="bank-details hidden">
+            <h4>Bank Transfer Details:</h4>
+            <p><strong>Bank:</strong> First Bank</p>
+            <p><strong>Account Name:</strong> Fashion Store Ltd</p>
+            <p><strong>Account Number:</strong> 1234567890</p>
+            <p>
+              <strong>Note:</strong> Please send payment confirmation via
+              WhatsApp
+            </p>
+          </div>
+
+          <button class="btn" onclick="placeOrder()">Place Order</button>
+        </div>
+      </section>
+
+      <!-- Admin Panel -->
+      <section id="adminSection" class="hidden">
+        <div class="admin-panel">
+          <h2>Admin Panel</h2>
+          <div class="admin-tabs">
+            <button class="admin-tab active" onclick="showAdminTab('orders')">
+              Orders
+            </button>
+            <button class="admin-tab" onclick="showAdminTab('products')">
+              Products
+            </button>
+          </div>
+
+          <div id="ordersTab">
+            <h3>All Orders</h3>
+            <div style="overflow-x: auto">
+              <table class="orders-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Products</th>
+                    <th>Total</th>
+                    <th>Payment</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="ordersTableBody">
+                  <!-- Orders will be loaded here -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="product-modal hidden">
+      <div class="product-detail">
+        <button class="close-btn" onclick="closeProductModal()">&times;</button>
+        <div class="product-detail-content">
+          <div>
+            <div id="productDetailImage" class="product-detail-image"></div>
+          </div>
+          <div>
+            <h2 id="productDetailName"></h2>
+            <p id="productDetailPrice" class="product-price"></p>
+            <p id="productDetailDescription"></p>
+
+            <div class="product-options">
+              <div class="option-group" id="colorOptions">
+                <label>Color:</label>
+                <div class="option-buttons" id="colorButtons"></div>
+              </div>
+
+              <div class="option-group" id="sizeOptions">
+                <label>Size:</label>
+                <div class="option-buttons" id="sizeButtons"></div>
+              </div>
+            </div>
+
+            <button class="btn" onclick="addToCart()">Add to Cart</button>
+
+            <div class="related-products">
+              <h3>Related Products</h3>
+              <div class="products-grid" id="relatedProducts"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="cart-modal hidden">
+      <div class="cart-content">
+        <div class="cart-header">
+          <h2>Shopping Cart</h2>
+          <button class="close-btn" onclick="toggleCart()" style="color: white">
+            &times;
+          </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+          <!-- Cart items will be loaded here -->
+        </div>
+        <div style="padding: 0 2rem 2rem">
+          <div style="border-top: 1px solid #e1e8ed; padding-top: 1rem">
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 1rem;
+              "
+            >
+              <span>Subtotal:</span>
+              <span id="cartSubtotal">₦0</span>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 1rem;
+              "
+            >
+              <span>Delivery Fee:</span>
+              <span id="cartDelivery">₦2000</span>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                font-weight: bold;
+                font-size: 1.2rem;
+              "
+            >
+              <span>Total:</span>
+              <span id="cartTotal">₦2000</span>
+            </div>
+          </div>
+          <button class="btn" onclick="proceedToCheckout()">
+            Proceed to Checkout
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Fashion Store</h3>
+            <p>
+              Your ultimate destination for premium fashion and style. We bring
+              you the latest trends with uncompromising quality.
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+
+          <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="#" onclick="showSection('home')">Home</a></li>
+              <li><a href="#" onclick="showSection('shop')">Shop</a></li>
+              <li><a href="#about-section">About Us</a></li>
+              <li><a href="#contact-us">Contact</a></li>
+              <li><a href="#faq-section">FAQ</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h3>Contact Info</h3>
+            <p>
+              <i class="fas fa-map-marker-alt"></i> 123 Fashion Street, Lagos,
+              Nigeria
+            </p>
+            <p><i class="fas fa-phone"></i> +234 123 456 7890</p>
+            <p><i class="fas fa-envelope"></i> info@fashionstore.com</p>
+            <p><i class="fas fa-clock"></i> Mon - Sat: 9AM - 6PM</p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; 2025 Fashion Store. All rights reserved. | Privacy Policy |
+            Terms of Service
+          </p>
+        </div>
+      </div>
+    </footer>
+    <script src="js/script.js"></script>
+  </body>
+</html>
